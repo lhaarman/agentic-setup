@@ -1,0 +1,14 @@
+# Lokale agent-bestanden (niet delen via de bibliotheek)
+.agents/
+.crushrc
+.crush/
+openspec/
+
+# Negeer python venv
+.venv/
+venv/
+
+# Negeer Python cache/compilatie bestanden
+*.py[codz]
+__pycache__/
+*$py.class
