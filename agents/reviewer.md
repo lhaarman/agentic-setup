@@ -1,6 +1,6 @@
 ---
 description: Reviews the builder's work against the plan and AGENTS.md. Read-only.
-model: opencode-go/glm-5.3-flash
+model: opencode-go/glm-5.3
 mode: subagent
 steps: 30
 permissions:

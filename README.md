@@ -51,9 +51,9 @@ zodat de instelling met de bibliotheek meereist:
 
 | Agent | Model |
 | --- | --- |
-| architect | `opencode-go/glm-5.3-flash` |
+| architect | `opencode-go/glm-5.3` |
 | builder | `opencode-go/deepseek-v4.1-flash` |
-| reviewer | `opencode-go/glm-5.3-flash` |
+| reviewer | `opencode-go/glm-5.3` |
 | verifier | `opencode-go/gpt-6-luna` |
 | teacher | `opencode-go/gpt-6-luna` |
 

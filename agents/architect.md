@@ -1,6 +1,6 @@
 ---
 description: Plans the work, defines CHANGE UNITS, orchestrates builder/reviewer/verifier
-model: opencode-go/glm-5.3-flash
+model: opencode-go/glm-5.3
 mode: primary
 color: "#60936C"
 steps: 40
