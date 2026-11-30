@@ -18,7 +18,7 @@
   - `VERIFY`: How to verify the changes have reached the intended effect, not mandatory, but usually possible and required. 
   - `ORDER`: IDs in execution order
   - `BLOCKERS`: Known blockers with affected IDs; persists across compaction
-  - Exception: Unless user requests a formal plan or BDD spec
+  - Exception: not required for non-implementation tasks (analysis, questions, review).
 - **Friction marking:** As process friction occurs, mark it in-session with an ID (F1, F2, …) and one line of verbatim evidence (user words or agent action); the /retro command consumes the marks for spec improvement.
 - **Precedent freshness:** Before anchoring a plan or dispatch to an existing file (an exemplar, a pattern, or an earlier read) or to an observed environment fact (git status, file sizes, line counts), re-verify at the point of use, not from an earlier read — in an actively-committed repo it may have changed since you first read it; a stale anchor propagates into the plan and every downstream dispatch/review. If you cannot re-verify at dispatch time, state expectations as deltas ('gains exactly 1 line'), not absolutes.
 - **Build Rules:**
@@ -40,6 +40,7 @@
 - **Error Handling:**
   - Retry (2x with backoff): Network timeouts, rate limits, transient failures. Before retrying or restarting a long-running command, check for a still-running prior instance (process list) and resolve it (wait or stop) first; run at most one instance of a script concurrently.
   - Stop: Logic errors, validation failures, test failures → report and halt
+  - Stop on Go limits: A Go rate-limit, usage-limit or entitlement error (HTTP 429/403 from `opencode-go`) stops the current stage. Do not switch models or fall back to free models. Report the blocked stage, unit ID and the cap/reset time from the error; resume only on user direction.
   - Escalate: Permission errors, security violations, data corruption → stop immediately, flag human
   - Rollback: Before any write, create checkpoint; revert if subsequent steps fail
 - **Git:** Leave to user; no commit/push without explicit direction
@@ -62,10 +63,10 @@
 - **Testing policy (single source of truth):**
   - No new tests by default. Permanent tests (saved in the repo) only when the user instructs, or when the user approves an architect proposal at the plan gate.
   - A test proposal must state: the exact behavior verified (concrete edge cases/inputs), why direct execution can't verify it, kind (permanent vs temporary), cost (lines/build time).
-  - Temporary test: one-shot script in the temp dir (e.g. %TEMP%\opencode), only as an approved plan unit, deleted before completion, never committed. Promoting it to permanent is an architect proposal.
+  - Temporary test: one-shot script in the temp dir (e.g. /tmp/opencode), only as an approved plan unit, deleted before completion, never committed. Promoting it to permanent is an architect proposal.
   - Existing tests: run the narrowest covering the changed area; no full-suite runs unless the user asks.
-  - Tier-4 (BDD) exception: a user request for a formal BDD spec counts as explicit instruction for that pipeline's acceptance tests.
 - **Comments and docstrings:** Default to Dutch; technical terms stay English in Dutch prose ("Cartesian product" not "Cartesiaans product"). Docstring = purpose only: one line; a second line only for a short contract (join/NaN behavior, etc.). No mechanism, no worked examples, no cross-references ("zie …") in the docstring. Details live as short inline comments at the point of use (definition or call site). Do: `"""Wijst de profielnaam toe aan rijen o.b.v. de profielregels."""` — don't: that purpose plus deeltselector-mechanics and worked examples.
+- **Language-specific defaults** apply only when the target project uses that stack.
 - **Python (`**/*.{py,pyc}`):** Prefer pandas, .parquet output, double quotes (`"`), single quotes for strings-within-strings (e.g., `"Expected '42'"`) Veranderde .py-bestanden moeten `ruff check` halen (global config; Q, C901, F401, F841 = hard, T20 = adviseerbaar: rapporteren, niet blokkeren).
 - **R (`**/*.{R,Rmd}`):** Prefer tidyverse, explicit namespace (e.g., `ggplot2::theme()`), direct dplyr calls acceptable unless ambiguous
 
@@ -78,7 +79,7 @@
   - Long tool runs: send a one-line status before any run expected to exceed 5 minutes or 10 calls.
 
 ## Environment
-- **Python:** Use venv's python executable in worktree dir
+- **Python:** When the project provides a venv, use its python executable.
 
 ## Meta-Rules
 - **Conflict Priority (by intent):**

@@ -58,7 +58,7 @@ Exactly these sections, in this order:
 
 Sections 0-1 are rules (user-owned); sections 2-5 are facts
 (agent-maintained). Never put in this file: secrets, current
-work-item specifics (those live in `.agents/work/`), or machine-wide
+work-item specifics (those live in the plan archive), or machine-wide
 facts that do not belong to this project. An empty section stays in
 place with a one-line note; do not pad it.
 
@@ -73,16 +73,16 @@ settled.
    --oneline` for recent direction - what the project is, what it
    contains, and what it explicitly does NOT contain.
 2. **Further Reading (section 2)**: inventory the existing documents
-   (README, `docs/`, `.agents/work/README.md`, ...); for each, one
+   (README, `docs/`, plan documents, ...); for each, one
    line on what it holds; note which documents a project of this
    kind should have but does not yet.
 3. **Environment & commands (section 4)**: key locations, versions,
    feeds; verify every command by actually running it before it
    goes into the file.
 4. **Gotchas (section 5)**: non-obvious facts from the project's
-   `.agents/LESSONS.md`, the execution notes in `.agents/work/`
-   plans, git history (reverts, fixes), and the user. Keep only what
-   an agent reading the code would plausibly get wrong.
+   `.agents/LESSONS.md`, execution notes in plan documents, git
+   history (reverts, fixes), and the user. Keep only what an agent
+   reading the code would plausibly get wrong.
 5. **Local rules (section 1)**: user-supplied only - what rules
    apply to this project (testing policy, git conventions, ...)?
 

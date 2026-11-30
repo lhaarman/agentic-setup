@@ -4,10 +4,10 @@ agent: architect
 ---
 Retrospective. Scope: $ARGUMENTS (default = this session).
 
-Read fresh before analysing, do not cite from memory: AGENTS.md and
-agents/{architect,builder,reviewer,verifier,teacher}.md under
-~/.config/opencode/. If step 1 implicates a command or skill, list the
-commands/ and skills/ directories explicitly and read only the named files.
+Read fresh before analysing, do not cite from memory: the loaded AGENTS.md
+and the agent definitions, commands, and skills that this session discovered.
+List their directories explicitly before reading; read only the files named
+by a friction point.
 
 1. List friction points observed in this session:
    - Places where an agent behaved worse than its spec intends: user had to

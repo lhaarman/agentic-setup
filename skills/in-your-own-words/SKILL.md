@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Intent audit: restate, in your own words, the user's goals and the problem being solved, grounded in the user's actual statements, with guesses marked. Use when the user invokes /in-your-own-words or asks what you think they want, when the architect prepares a Tier 2+ plan or re-plans after a correction, or when the teacher prepares a refactoring brief."
+description: "Intent audit: restate, in your own words, the user's goals and the problem being solved, grounded in the user's actual statements, with guesses marked. Use when the user invokes the in-your-own-words skill or asks what you think they want, when the architect prepares a Tier 2+ plan or re-plans after a correction, or when the teacher prepares a refactoring brief."
 ---
 
 # In Your Own Words
@@ -25,11 +25,11 @@ agreeable. Steel-man the intent; mark every guess.
 3. If your restatement contradicts something you earlier assumed or acted on,
    say so plainly before the sections — you are authorized to flag drift
    without hedging.
-4. Confirm via the question tool (yes_no): "Is this restatement correct?"
+4. Confirm via the `question` tool: "Is this restatement correct?" with
+   options Yes / No.
 5. On correction: produce v2, one line per delta ("changed: …"), re-confirm.
    Max 2 rounds, then ask the user to state the goal directly.
 6. On confirmation: carry the confirmed restatement as the working intent for
    the rest of the session, and resume the task.
 
 Style: direct, imperative, zero fluff (AGENTS.md); match the user's language.
-Total under ~200 words.
