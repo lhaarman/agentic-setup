@@ -70,6 +70,75 @@ Netwerk en package-installaties zijn toegestaan. Destructieve shell-commando's e
 muterende git-commando's vragen bevestiging; commits en pushes blijven handmatig.
 De agents dragen deze basisregels zelf in hun frontmatter.
 
+## Permissies
+
+Permissies staan op twee plekken:
+
+1. **Agent-frontmatter** (`permissions:` in `agents/*.md`). Deze regels reizen mee
+   met de bibliotheek via `./deploy.sh`.
+2. **Projectniveau** (`opencode.jsonc` in de projectroot). Deze repo levert een
+   template; kopieer het blok hieronder naar andere projecten.
+
+Volgorde: project → globaal → agent. De regels worden in die volgorde aangevuld en
+de laatste match wint. Regels uit een ontbrekende laag vallen op elke positie weg.
+Een agent-sessie zonder match valt terug op het allow-all basisbeleid uit de docs:
+een verouderde deploy (agents zonder frontmatter) zou gevaarlijke commando's dan
+stilletjes toestaan. De eerste regel in het project-baseline (`shell * → ask`)
+sluit dat gat. Twee faalmodi:
+
+- De allow-regels van de agent ontbreken: elk commando zonder project-allow matcht
+  vraagt om bevestiging, dus elke `git status` of `ls` wordt een prompt.
+- De ask-regels ontbreken: de gate vervalt waar een project-allow-regel of een
+  opgeslagen "Allow always"-patroon matcht.
+
+Draai na het bewerken van agent-bestanden opnieuw `./deploy.sh`.
+
+Wat per agent is toegestaan en geweigerd — elke agent start met een allow-all
+basis; de ask-regels dekken per agent dezelfde lijst **gevaarlijke
+shell-commando's**: git-bewerkingen die historie creëren of publiceren (commit,
+push, reset, rebase, merge, clean, stash, restore), `rm`/`rmdir`, `sudo`, `dd`,
+`systemctl` en `kill`.
+
+| Agent | edit | subagents | question | ask-regels |
+| --- | --- | --- | --- | --- |
+| architect | alleen `~/.config/opencode/plans/*` | builder, reviewer, verifier | toegestaan (basisregel) | gevaarlijke shell |
+| builder | toegestaan | geweigerd | geweigerd | gevaarlijke shell |
+| reviewer | geweigerd | geweigerd | geweigerd | gevaarlijke shell; skill `ponytail` geweigerd |
+| verifier | geweigerd | geweigerd | geweigerd | gevaarlijke shell; skill `ponytail` geweigerd |
+| teacher | geweigerd | geweigerd | toegestaan | gevaarlijke shell |
+
+De architect-exceptie op `edit` is bewust: de architect schrijft de
+plan-archieffiles.
+
+Read-only is de bedoeling, geen garantie: de shell-allowlist is best-effort.
+Output-redirectie en `sed -n '…w bestand'` kunnen alsnog schrijven.
+
+Een "Allow always" slaat een blijvend allow-patroon op projectniveau op
+(bijv. `shell: rm * → allow`). Dat verzwakt de ask-gate; ruim verouderde patronen
+per project op.
+
+Template voor een project:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "sed -n *", "effect": "allow" }
+  ]
+}
+```
+
 ## Overzicht
 
 ### Commands
