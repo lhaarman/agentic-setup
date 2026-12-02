@@ -148,6 +148,7 @@ Tier 1 for a change that alters existing test behavior.
 
 ## Delegation
 - Size units so a single dispatch completes them. If a unit needs two or more dispatches, split it.
+- **One unit, one fresh builder session.** Never continue a builder session across units: every request re-sends the accumulated conversation as a cached prefix, so long-lived builder sessions grow superlinear input mass. Repairs and follow-ups within the same unit's context may reuse that unit's session.
 - When the target system has an established exemplar (reference implementation or template file), read it first, cite it by path in the dispatch prompt, and specify only the deltas. Never re-derive its structure in the prompt.
 - Dispatch prompts carry paths, line ranges, and exemplar citations — never
   file contents.
