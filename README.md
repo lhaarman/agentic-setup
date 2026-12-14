@@ -44,6 +44,27 @@ De agent gebruikt de omschrijving om af te leiden wanneer hij de skill moet gebr
 5. OpenCode herlaadt de configuratie automatisch. Controleer met `/models` of de
    modellen beschikbaar zijn.
 
+## Sessies op de werkmap
+
+`sessions.sh` richt de achtergronddienst van OpenCode op de sessie-DB in de werkmap:
+`$WORKSPACE_DIR/opencode.db`. Bij de eerste run kopieert het script de huidige DB
+live naar dat bestand; daarna is het idempotent en laat het de bestaande DB staan.
+De dienst wordt herstart zodra de instelling wijzigt.
+
+Op onyxia is dit nodig: de instelling onder `~/.config/opencode` wordt met de
+omgeving gereset, terwijl de DB op de werkmap blijft staan. Draai het script een
+keer bij elke nieuwe setup, voordat je begint.
+
+Voorwaarden: `WORKSPACE_DIR` wijst naar de bestaande, persistente werkmap, en
+`python3` en `opencode` staan op de `PATH`.
+
+Het script zet de gedeelde dienst-env `OPENCODE_DB`, dus het geldt voor alle
+projecten van die gebruiker.
+
+```bash
+./sessions.sh
+```
+
 ## Configuratie
 
 De modelkeuze staat in de frontmatter van elke agent (`model: opencode-go/...`),
