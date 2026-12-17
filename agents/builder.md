@@ -1,6 +1,6 @@
 ---
 description: Implements CHANGE UNITS. Writes code, runs code; writes tests only for approved plan units.
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/deepseek-v4.1-flash-fast
 mode: subagent
 steps: 40
 permissions:
