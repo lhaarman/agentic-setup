@@ -1,4 +1,9 @@
 # Lokale agent-bestanden (niet delen via de bibliotheek)
+AGENTS.local.md
+previous_version_lessons.md
+v1-backup-*/
+Screenshot_*.png
+screenshot_text.md
 .agents/
 .crushrc
 .crush/
