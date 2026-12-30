@@ -6,7 +6,8 @@ deployable global `AGENTS.md`.
 Canonical sources live in this repo; deployed copies in
 `~/.config/opencode/` are generated. Edit here, then re-deploy.
 Deployed-copy locations: `agents/`, `commands/`, `skills/`,
-`AGENTS.md` (global instructions), `plans/` (plan archive).
+`AGENTS.md` (global instructions), `plans/` (plan archive),
+`plugins/` (plugin dir, deployed when present).
 
 Setup mechanics (not in the global `AGENTS.md`, which holds
 machine-wide rules only):
@@ -30,11 +31,12 @@ machine-wide rules only):
 | `commands/` | `/retro` (session retrospective → justified no-op or edit manifest) |
 | `lint/` | Canonical linter fallbacks (`ruff.toml`, `.lintr`); deployed to user-level config dirs, per-project config wins |
 | `skills/` | Quality skills (new) + reused procedures |
+| `plugins/worktree-overview/` | TUI worktree/plan-overview plugin (deployed to `~/.config/opencode/plugins/worktree-overview/`) |
 | `plan.md` | Full settled plan and decision log |
 | `outline_agentic_setup.md` | Leading outline: chain, roles, canonical flow |
 | `previous_version_lessons.md` | v1 lessons, local-only/gitignored, non-leading background |
 | `plans/` | Per-worktree plan archive at deploy target (runtime) |
-| `deploy.sh` / `deploy.fish` | Deploys agents/commands/skills/AGENTS.md + lint fallbacks into the config dirs (twins — keep in sync) |
+| `deploy.sh` / `deploy.fish` | Deploys agents/commands/skills/AGENTS.md + lint fallbacks + plugin dir (when present) into the config dirs (twins — keep in sync) |
 
 ## Chain
 
@@ -46,8 +48,9 @@ cleans up. Details: `outline_agentic_setup.md`, `plan.md` §6.
 
 1. Clone this repo.
 2. Run `./deploy.sh` — copies `agents/`, `commands/`, `skills/`,
-   and `AGENTS.md` into `${OPENCODE_CONFIG_DIR:-~/.config/opencode/}`,
-   and the `lint/` fallbacks into `~/.config/ruff/` and `~/.config/R/`.
+   `plugins/` (when present), and `AGENTS.md` into
+   `${OPENCODE_CONFIG_DIR:-~/.config/opencode/}`, and the `lint/`
+   fallbacks into `~/.config/ruff/` and `~/.config/R/`.
 3. Restart OpenCode (or start a fresh session) and verify with
    `/models` and a factual question answered from `AGENTS.md`.
 
