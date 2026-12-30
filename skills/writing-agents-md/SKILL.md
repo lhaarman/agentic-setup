@@ -149,6 +149,27 @@ silently.
    the project, the file loads and a factual question about the
    project is answered correctly from it.
 
+## The global (machine-wide) AGENTS.md
+
+The deployed global file is `~/.config/opencode/AGENTS.md`.
+If a canonical source for it is known (e.g. a setup repo that
+deploys it), edit the canonical source and re-deploy; back up
+the previous live version first. Never edit the deployed copy
+when a canonical source exists. Repo-local instructions for
+the setup repo itself live in a separate gitignored file,
+never in the deployed file.
+
+The global file holds machine-wide rules only: communication
+style, language conventions, commit language, safety
+defaults, shell protocol (one command, one topic, no
+pipes/chaining), the environment section (Linux/Windows
+restrictions), stack defaults (R/Python), and references to
+the quality skills. No project facts, no work-item specifics.
+Same fixed structure (sections 0–5); `Last verified` date
+mandatory. After any substantial update, re-verify: a fresh
+session loads the deployed file and answers a factual
+question about the environment correctly from it.
+
 ## Updating an existing AGENTS.md
 
 - Facts (sections 2-5): update directly when the project changed;

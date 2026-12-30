@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Intent audit: restate, in your own words, the user's goals and the problem being solved, grounded in the user's actual statements, with guesses marked. Use when the user invokes the in-your-own-words skill or asks what you think they want, when the architect prepares a Tier 2+ plan or re-plans after a correction, or when the teacher prepares a refactoring brief."
+description: "Intent audit and merge-grill restatement. Mode A (intent audit): restate, in your own words, the user's goals and the problem being solved, grounded in the user's actual statements, with guesses marked — use when the user invokes the skill or asks what you think they want, when preparing a Tier 2+ plan or re-planning after a correction. Mode B (merge grill): prompt the user to restate delivered work in their own words, as if defending it in a PR, before merging — use at the merge grill gate. Do not use Mode B for planning."
 ---
 
 # In Your Own Words
@@ -33,3 +33,30 @@ agreeable. Steel-man the intent; mark every guess.
    the rest of the session, and resume the task.
 
 Style: direct, imperative, zero fluff (AGENTS.md); match the user's language.
+
+---
+
+# Mode B — Merge grill restatement
+
+Trigger: the merge grill gate, after review/verification and
+before the plan phase moves to `done`.
+
+1. Prompt the user, in their own words, to explain the change
+   **as if defending it in a PR or to a colleague**: what
+   problem/intent it addresses, what actually changed and why
+   (in codebase context), how it was verified, key
+   assumptions/trade-offs/risks, and likely reviewer questions.
+2. The user's restatement is the evidence. Naming files,
+   commits, tests, or plan units alone does not pass.
+3. Grill gaps with the `grilling` skill (targeted probes,
+   frontier rounds); re-explain from diff/evidence, never
+   louder. Max ~2 correction rounds before the outcome is
+   declared.
+4. Outcomes, recorded in the plan header + grill log:
+   `passed` · `passed-after-correction` · `waived` (explicit
+   merge-anyway, dated) · `not-ready` (return to the
+   responsible phase; re-grill later).
+5. Depth by tier: Tier 1 — problem, actual change + why,
+   verification, surprises. Tier 2 — plus assumptions,
+   trade-offs, merge impact/risk. Tier 3 — plus rejected
+   alternatives, failure modes, phase/worktree dependencies.

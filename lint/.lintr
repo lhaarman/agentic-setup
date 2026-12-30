@@ -1,0 +1,13 @@
+# Canonical lintr config for the v2 setup.
+# Deployed to ~/.config/R/.lintr (user-level fallback).
+# Per-project .lintr in the repo being worked on wins when
+# present; tool defaults apply only when neither exists.
+# Enforces the rules decided in the code-quality skill.
+# Naamgeving stays prose-judged (no object_name_linter).
+
+linters: linters_with_defaults(
+  line_length_linter(100L),
+  assignment_linter("="),
+  object_length_linter(50L),
+  cyclocomp_linter(10L)
+)
