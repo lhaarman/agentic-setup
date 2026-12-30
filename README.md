@@ -32,7 +32,6 @@ machine-wide rules only):
 | `skills/` | Quality skills (new) + reused procedures |
 | `plan.md` | Full settled plan and decision log |
 | `outline_agentic_setup.md` | Leading outline: chain, roles, canonical flow |
-| `planning_templates.md` | Plan-file template, tiers 0–3, protocols |
 | `previous_version_lessons.md` | v1 lessons, local-only/gitignored, non-leading background |
 | `plans/` | Per-worktree plan archive at deploy target (runtime) |
 | `deploy.sh` / `deploy.fish` | Deploys agents/commands/skills/AGENTS.md + lint fallbacks into the config dirs (twins — keep in sync) |
