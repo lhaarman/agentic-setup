@@ -26,7 +26,7 @@ machine-wide rules only):
 |---|---|
 | `AGENTS.md` | Canonical global instructions (deployed to `~/.config/opencode/AGENTS.md`) |
 | `AGENTS.local.md` | This repo's local redesign instructions (gitignored, never deployed) |
-| `agents/` | Head Orchestrator, Planner, Coder, Reviewer |
+| `agents/` | Head Orchestrator, Planner, Coder, Reviewer, Q&A (explains code/intent, read-only) |
 | `commands/` | `/retro` (session retrospective → justified no-op or edit manifest) |
 | `lint/` | Canonical linter fallbacks (`ruff.toml`, `.lintr`); deployed to user-level config dirs, per-project config wins |
 | `skills/` | Quality skills (new) + reused procedures |
@@ -81,6 +81,7 @@ if needed.
 | Planner | `opencode-go/glm-5.3-flash#max` |
 | Coder | `opencode-go/deepseek-v4.1-flash#high` (`max` for difficult units) |
 | Reviewer | `opencode-go/muse-ember-1.1#max` |
+| Q&A | `opencode-go/muse-ember-1.1#max` |
 
 Watch-item: GLM-5.4-Flash when listed. Pricing/budgets:
 `plan.md` §6.6.
