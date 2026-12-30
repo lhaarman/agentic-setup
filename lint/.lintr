@@ -8,5 +8,6 @@
 linters: linters_with_defaults(
   line_length_linter(100L),
   assignment_linter("="),
-  object_length_linter(50L)
+  object_length_linter(50L),
+  cyclocomp_linter(10L)
 )

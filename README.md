@@ -5,6 +5,20 @@ deployable global `AGENTS.md`. OpenCode **V2 only**.
 
 Canonical sources live in this repo; deployed copies in
 `~/.config/opencode/` are generated. Edit here, then re-deploy.
+Deployed-copy locations: `agents/`, `commands/`, `skills/`,
+`AGENTS.md` (global instructions), `plans/` (plan archive).
+
+Setup mechanics (not in the global `AGENTS.md`, which holds
+machine-wide rules only):
+
+- One planner-owned `plans/plan_<worktree>_YYYYMMDD.md` per
+  worktree is the state; no separate handoff documents.
+  Compaction is not memory.
+- Tier 0 (direct action) is planless and non-code only;
+  tracked-code changes promote to Tier 1. Agents never commit
+  in Tier 0.
+- Planner uses `mode: all`: user-selectable primary and
+  Head-spawnable subagent, same permissions either way.
 
 ## Layout
 

@@ -5,9 +5,8 @@ description: "Test quality definitions: tests are authored in planning, mock ext
 
 # Test Quality
 
-Living rules for test quality. The canonical editable source
-is this file in the setup repo; refine it during usage.
-Tests are **part of planning**: the Planner authors them
+Living rules for test quality. Refine this document during
+usage. Tests are **part of planning**: the Planner authors them
 (per unit: type, expected behavior, command/evidence) before
 Coder starts. Coder implements and runs them; test-scope
 changes are plan deltas via the orchestrator.

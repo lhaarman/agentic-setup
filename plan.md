@@ -234,6 +234,7 @@ recorded with rationale.
 | D25 | 2026-12-29 | Deploy: fully remove live v1 from `~/.config/opencode/` (backup in this repo `v1-backup-YYYYMMDD/`, gitignored), deploy v2 for test-drive, rollback from backup/`main` (TODO 25) | `[user]` |
 | D26 | 2026-12-29 | Instructions: tracked root `AGENTS.md` = canonical deployable global file; current file renamed `AGENTS.local.md`, gitignored; OpenCode **V2 only** | `[user]` frontier rounds |
 | D27 | 2026-12-30 | `/retro` reinstated, adapted to v2 (canonical sources, Head owner, no-write rule); supersedes D24's "no custom commands in v0". Linter configs canonical in `lint/` (deployed user-level fallbacks; per-project config wins) | `[user]`; `commands/retro.md`, `skills/code-quality/SKILL.md` |
+| D28 | 2026-12-30 | Global `AGENTS.md` generalized to machine-wide rules only; setup mechanics moved to repo docs (`README.md`); same stripping applied to deployed specs/skills/commands (no setup-repo paths, no redesign history) | `[user]`; `AGENTS.md`, `README.md`, `agents/planner.md`, `commands/retro.md`, `skills/*/SKILL.md` (quality + writing-agents-md) |
 
 ## 5. Open frontier — remaining and deferred
 

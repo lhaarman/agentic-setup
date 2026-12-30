@@ -5,10 +5,9 @@ description: "Code quality definitions for R and Python, linter-first with no fo
 
 # Code Quality
 
-Living rules for code quality. The canonical editable source
-is this file in the setup repo; refine it during usage.
-Push quality into deterministic tools wherever possible.
-Prose covers only what tools cannot judge.
+Living rules for code quality. Refine this document during
+usage. Push quality into deterministic tools wherever
+possible. Prose covers only what tools cannot judge.
 
 ## Deterministic checks
 
@@ -19,11 +18,11 @@ Run the linter on changed files as part of self-verification:
 
 Config precedence (highest first): per-project config
 (`pyproject.toml`/`ruff.toml`/`.lintr` in the repo being worked
-on) → user config (deployed fallbacks from the setup repo's
-`lint/` directory: `~/.config/ruff/ruff.toml`,
-`~/.config/R/.lintr`) → tool defaults (only if neither exists;
-say so in the report). The canonical fallbacks enforce this
-setup's rules; per-project config may tighten further.
+on) → user config (`~/.config/ruff/ruff.toml`,
+`~/.config/R/.lintr`) → tool defaults (only if neither
+exists; say so in the report). The user-level fallbacks
+enforce this setup's rules; per-project config may tighten
+further.
 
 No `ruff format --check`. No build/compile requirement
 unless a plan explicitly adds one.

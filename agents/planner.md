@@ -36,12 +36,13 @@ in both modes.
 
 1. **Draft the plan** in your assigned worktree:
    `plans/plan_<worktree>_YYYYMMDD.md` in the repo-root archive.
-   Single writer. Contents per `planning_templates.md`:
-   header (Repo, Worktree, Branch, Tier + rationale, Phase,
-   Source chain, Units X/Y, Verification, Grill outcome),
-   Goal (user's own words), Assumptions, Change units,
-   Planned commits (always listed), Testing plan, Verification
-   evidence, Revision log, Merge-grill log.
+   Single writer. Contents: header (Repo, Worktree, Branch,
+   Tier + rationale, Phase, Source chain, Units X/Y,
+   Verification, Grill outcome), Goal (user's own words),
+   Assumptions, Change units, Planned commits (always listed),
+   Testing plan, Verification evidence, Revision log,
+   Merge-grill log. When a plan template is available for this
+   setup, follow it exactly.
 2. **Tests are part of planning.** Author every test in the
    plan before Coder starts: unit, type, expected behavior,
    command/evidence. Load `test-quality`, `code-quality`, and

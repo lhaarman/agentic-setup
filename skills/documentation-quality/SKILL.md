@@ -5,8 +5,8 @@ description: "Documentation quality definitions for code docs, docstrings, roxyg
 
 # Documentation Quality
 
-Living rules for documentation quality. The canonical editable
-source is this file in the setup repo; refine it during usage.
+Living rules for documentation quality. Refine this document
+during usage.
 
 ## Rules
 

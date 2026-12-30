@@ -6,10 +6,10 @@ Retrospective. Scope: $ARGUMENTS (default = this session).
 
 Read fresh before analysing, do not cite from memory: the loaded
 global `AGENTS.md` and the agent definitions, commands, and skills
-that this session discovered (canonical sources: the setup repo's
-`agents/`, `commands/`, `skills/` — never the deployed copies in
-`~/.config/opencode/`; when the two disagree, the canonical source
-wins and the deployed copy is stale). List the directories
+that this session discovered. When a canonical source for those
+specs is known (e.g. a setup repo), read from the canonical source,
+not the deployed copy — when the two disagree, the canonical source
+wins and the deployed copy is stale. List the directories
 explicitly before reading; read only the files named by a friction
 point.
 
