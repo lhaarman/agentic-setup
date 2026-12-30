@@ -24,7 +24,7 @@ permissions:
   - { action: shell, resource: "git stash *", effect: ask }
   - { action: shell, resource: "git restore *", effect: ask }
   - { action: shell, resource: "rm *", effect: ask }
-  - { action: shell, resource: "sudo *", effect: ask }
+  - { action: shell, resource: "sudo *", effect: deny }
   - { action: shell, resource: "dd *", effect: ask }
   - { action: shell, resource: "systemctl *", effect: ask }
   - { action: shell, resource: "kill *", effect: ask }

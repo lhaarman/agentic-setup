@@ -19,7 +19,7 @@ permissions:
   - { action: shell, resource: "git rebase *", effect: deny }
   - { action: shell, resource: "git reset *", effect: ask }
   - { action: shell, resource: "rm *", effect: ask }
-  - { action: shell, resource: "sudo *", effect: ask }
+  - { action: shell, resource: "sudo *", effect: deny }
   - { action: shell, resource: "dd *", effect: ask }
 ---
 
