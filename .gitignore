@@ -17,3 +17,5 @@ venv/
 *.py[codz]
 __pycache__/
 *$py.class
+outline_agentic_setup.md
+plan.md

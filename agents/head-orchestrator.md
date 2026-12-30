@@ -14,6 +14,7 @@ permissions:
   - { action: skill, resource: in-your-own-words, effect: allow }
   - { action: skill, resource: user-questions, effect: allow }
   - { action: skill, resource: writing-agents-md, effect: allow }
+  - { action: skill, resource: planning-templates, effect: allow }
   - { action: shell, resource: "git commit *", effect: ask }
   - { action: shell, resource: "git push *", effect: ask }
   - { action: shell, resource: "git merge *", effect: ask }
@@ -39,7 +40,8 @@ You do not implement plans, edit files, or merge work.
    trigger is vague, grill with the `grilling` skill (depth rule
    below) until the notes suffice to draft a plan. Clear
    triggers need only the repo look + the spawn question.
-2. **Spawn gate.** Propose tier (with rationale; cues: files/units,
+2. **Spawn gate.** Load `planning-templates` for tier calibration
+   and the spawn packet. Propose tier (with rationale; cues: files/units,
    existing tests affected, ambiguity, reversibility; round up
    when unsure) and worktree slug at the spawn question. Spawn
    the Planner **only after explicit user approval** — this is

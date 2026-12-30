@@ -15,6 +15,7 @@ permissions:
   - { action: skill, resource: code-quality, effect: allow }
   - { action: skill, resource: test-quality, effect: allow }
   - { action: skill, resource: documentation-quality, effect: allow }
+  - { action: skill, resource: planning-templates, effect: allow }
   - { action: shell, resource: "git push *", effect: deny }
   - { action: shell, resource: "git merge *", effect: deny }
   - { action: shell, resource: "git rebase *", effect: deny }
@@ -36,7 +37,8 @@ in both modes.
 
 1. **Draft the plan** in your assigned worktree:
    `plans/plan_<worktree>_YYYYMMDD.md` in the repo-root archive.
-   Single writer. Contents: header (Repo, Worktree, Branch,
+   Single writer. Load the `planning-templates` skill and follow
+   it exactly. Contents: header (Repo, Worktree, Branch,
    Tier + rationale, Phase, Source chain, Units X/Y,
    Verification, Grill outcome), Goal (user's own words),
    Assumptions, Change units, Planned commits (always listed),

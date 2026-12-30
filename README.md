@@ -1,7 +1,7 @@
-# Agentic setup (v2)
+# Agentic setup
 
 A library of agents and skills for OpenCode, plus the canonical
-deployable global `AGENTS.md`. OpenCode **V2 only**.
+deployable global `AGENTS.md`.
 
 Canonical sources live in this repo; deployed copies in
 `~/.config/opencode/` are generated. Edit here, then re-deploy.
@@ -35,7 +35,7 @@ machine-wide rules only):
 | `planning_templates.md` | Plan-file template, tiers 0–3, protocols |
 | `previous_version_lessons.md` | v1 lessons, local-only/gitignored, non-leading background |
 | `plans/` | Per-worktree plan archive at deploy target (runtime) |
-| `deploy.sh` | Deploys agents/skills/AGENTS.md into the config dir |
+| `deploy.sh` / `deploy.fish` | Deploys agents/commands/skills/AGENTS.md + lint fallbacks into the config dirs (twins — keep in sync) |
 
 ## Chain
 
@@ -52,11 +52,12 @@ cleans up. Details: `outline_agentic_setup.md`, `plan.md` §6.
 3. Restart OpenCode (or start a fresh session) and verify with
    `/models` and a factual question answered from `AGENTS.md`.
 
-For first cutover from v1: back up live-only files
-(`Mentor.md`, `wow-forever-profit-check/`, previous global
-`AGENTS.md`) into `v1-backup-YYYYMMDD/` in this repo
-(gitignored), remove the v1 agents/skills/commands, deploy v2,
-test-drive, rollback from backup/`main` if needed.
+For first cutover from the previous setup: back up live-only
+files (`Mentor.md`, `wow-forever-profit-check/`, previous
+global `AGENTS.md`) into `v1-backup-YYYYMMDD/` in this repo
+(gitignored), remove the previous agents/skills/commands,
+deploy this setup, test-drive, rollback from backup/`main`
+if needed.
 
 ## Skills
 
@@ -70,6 +71,7 @@ test-drive, rollback from backup/`main` if needed.
 | `code-quality` | new (R/Python, linter-first, naamgeving) | Coder, Reviewer |
 | `test-quality` | new (planning-authored tests, mocks, synthetic data) | Planner, Coder, Reviewer |
 | `documentation-quality` | new | Coder, Reviewer, Planner |
+| `planning-templates` | new (templates, tiers, protocols) | Head, Planner |
 
 ## Models (Setup B)
 
