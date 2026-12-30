@@ -20,6 +20,12 @@ mkdir -p "$config_dir/agents" "$config_dir/commands" "$config_dir/skills" "$conf
 cp "$script_dir"/agents/*.md "$config_dir/agents/"
 cp "$script_dir"/commands/*.md "$config_dir/commands/"
 cp -R "$script_dir"/skills/. "$config_dir/skills/"
+set plugin_count ""
+if test -d "$script_dir/plugins"
+    mkdir -p "$config_dir/plugins"
+    cp -R "$script_dir"/plugins/. "$config_dir/plugins/"
+    set plugin_count (count (find "$script_dir/plugins" -mindepth 1 -maxdepth 1 -type d))
+end
 cp "$script_dir/AGENTS.md" "$config_dir/AGENTS.md"
 
 # Linter fallbacks: user-level config, deployed from lint/ in this repo.
@@ -44,6 +50,9 @@ echo "Deployed to $config_dir"
 echo "  agents: $agent_count"
 echo "  commands: $command_count"
 echo "  skills: $skill_count"
+if test -n "$plugin_count"
+    echo "  plugins: $plugin_count"
+end
 echo "  AGENTS.md -> $config_dir/AGENTS.md"
 echo "  lint configs ($lint_count) -> $base_config/ruff/, $base_config/R/"
 echo "Plans archive: $config_dir/plans/"

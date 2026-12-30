@@ -42,6 +42,7 @@ default, refine with usage).
 - Source: <prompt -> orchestrator -> planner |
             prompt -> issue -> orchestrator -> planner | …>
 - Units: X/Y done   Verification: <pending|passed|failed>
+- Deltas: <N>
 - Grill outcome: <pending|passed|passed-after-correction|waived|not-ready>
 
 ## Goal (in your own words)
@@ -93,6 +94,8 @@ Notes:
   usually 1–2; refined through usage testing. Commits group
   units; they need not map 1:1. Commit messages are drafted
   at commit time per the Commit protocol below.
+- **Deltas** counts commit-producing post-approval revisions;
+  Units remain approved scope.
 - **Testing plan is authored by the Planner** before Coder
   starts. Each test row states expected behavior and evidence.
   *Characterization tests* (locking in current behavior of
@@ -220,6 +223,8 @@ Approve / Modify (comments relayed to Planner) / Cancel.
 
 - Header fields (`Phase`, `Units`, `Verification`,
   `Grill outcome`) updated in place as work progresses.
+- Header `Deltas` incremented with each commit-producing
+  delta.
 - Units checked off (Status column / `☐`→`☑`) only on
   verified evidence recorded in Verification evidence.
 - Revision-log row for: user comments, **plan errors
@@ -234,6 +239,20 @@ them in the revision log, revises the plan file, Head
 re-presents. Loop until user approves. Coder starts only
 after approval. Mid-build scope/affecting changes follow
 the same loop for the delta (change control).
+
+## Delta depth
+
+**Delta depth.** A mid-build delta is scaled by the delta
+itself, not the parent tier. *Fast-track deltas* — user-
+directed, single-file, within the approved unit's artifact
+type (presentation/wording/formatting) — are recorded in
+the revision log, implemented by the Coder, and reviewed
+as a batch: one Reviewer pass covering consecutive
+fast-track deltas, or at the next natural gate (phase
+transition, merge grill), with one batched commit.
+*Full-route deltas* — anything changing scope, units,
+tests, verification method, or touching files outside the
+approved unit — keep the per-delta Reviewer loop.
 
 ## Reviewer loop
 

@@ -12,6 +12,12 @@ mkdir -p "$config_dir/agents" "$config_dir/commands" "$config_dir/skills" "$conf
 cp "$script_dir"/agents/*.md "$config_dir/agents/"
 cp "$script_dir"/commands/*.md "$config_dir/commands/"
 cp -R "$script_dir"/skills/. "$config_dir/skills/"
+plugin_count=""
+if [ -d "$script_dir/plugins" ]; then
+  mkdir -p "$config_dir/plugins"
+  cp -R "$script_dir"/plugins/. "$config_dir/plugins/"
+  plugin_count=$(find "$script_dir/plugins" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d '[:space:]')
+fi
 cp "$script_dir/AGENTS.md" "$config_dir/AGENTS.md"
 
 # Linter fallbacks: user-level config, deployed from lint/ in this repo.
@@ -28,6 +34,9 @@ lint_count=$(find "$script_dir/lint" -maxdepth 1 -type f | wc -l | tr -d '[:spac
 
 printf 'Deployed to %s\n' "$config_dir"
 printf '  agents: %s\n  commands: %s\n  skills: %s\n' "$agent_count" 1 "$skill_count"
+if [ -n "$plugin_count" ]; then
+  printf '  plugins: %s\n' "$plugin_count"
+fi
 printf '  AGENTS.md -> %s/AGENTS.md\n' "$config_dir"
 printf '  lint configs (%s) -> %s/ruff/, %s/R/\n' "$lint_count" "${XDG_CONFIG_HOME:-$HOME/.config}" "${XDG_CONFIG_HOME:-$HOME/.config}"
 printf 'Plans archive: %s/plans/\n' "$config_dir"
