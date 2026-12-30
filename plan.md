@@ -180,8 +180,8 @@ recorded with rationale.
   `documentation-quality`). `ponytail`/`ponytail-review`
   dropped for v0. Canonical editable sources in this repo's
   `skills/`; deployed copies are generated.
-- **Commands** — none custom in v0. Built-in `/goal` covers
-  unattended work; retro is ad hoc after the test-drive.
+- **Commands** — `/retro` reinstated, adapted to v2 (D27).
+  Built-in `/goal` covers unattended work.
 - **Permissions & safety** — role boundaries now (§6.5);
   exact matrices deferred; no MCP in v0; shell protocol one
   command/one topic, no pipes.
@@ -233,6 +233,7 @@ recorded with rationale.
 | D24 | 2026-12-29 | Planner `mode: all` (direct user access + Head-spawnable) (TODO 24). No explorer, no custom commands, no GitHub MCP, no graph layer in v0; README-only docs, ad hoc retro | `[user]` frontier rounds |
 | D25 | 2026-12-29 | Deploy: fully remove live v1 from `~/.config/opencode/` (backup in this repo `v1-backup-YYYYMMDD/`, gitignored), deploy v2 for test-drive, rollback from backup/`main` (TODO 25) | `[user]` |
 | D26 | 2026-12-29 | Instructions: tracked root `AGENTS.md` = canonical deployable global file; current file renamed `AGENTS.local.md`, gitignored; OpenCode **V2 only** | `[user]` frontier rounds |
+| D27 | 2026-12-30 | `/retro` reinstated, adapted to v2 (canonical sources, Head owner, no-write rule); supersedes D24's "no custom commands in v0". Linter configs canonical in `lint/` (deployed user-level fallbacks; per-project config wins) | `[user]`; `commands/retro.md`, `skills/code-quality/SKILL.md` |
 
 ## 5. Open frontier — remaining and deferred
 
@@ -321,9 +322,11 @@ backup; re-add only on observed need).
 
 ### 6.4 Commands
 
-None custom in v0 (D24). Built-in `/goal` covers unattended
-work (§6.7). Retro is ad hoc after the test-drive; a command is
-added only if friction recurs.
+`/retro` reinstated, adapted to v2 (D27): session retrospective
+against the specs → justified no-op or edit manifest; evidence
+verbatim; necessity test; bias to no change. Owner agent:
+`head-orchestrator`. Reads canonical repo sources, never
+deployed copies. Built-in `/goal` covers unattended work (§6.7).
 
 ### 6.5 Permissions & safety
 

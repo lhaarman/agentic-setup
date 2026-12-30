@@ -13,6 +13,8 @@ Canonical sources live in this repo; deployed copies in
 | `AGENTS.md` | Canonical global instructions (deployed to `~/.config/opencode/AGENTS.md`) |
 | `AGENTS.local.md` | This repo's local redesign instructions (gitignored, never deployed) |
 | `agents/` | Head Orchestrator, Planner, Coder, Reviewer |
+| `commands/` | `/retro` (session retrospective → justified no-op or edit manifest) |
+| `lint/` | Canonical linter fallbacks (`ruff.toml`, `.lintr`); deployed to user-level config dirs, per-project config wins |
 | `skills/` | Quality skills (new) + reused procedures |
 | `plan.md` | Full settled plan and decision log |
 | `outline_agentic_setup.md` | Leading outline: chain, roles, canonical flow |
@@ -30,8 +32,9 @@ cleans up. Details: `outline_agentic_setup.md`, `plan.md` §6.
 ## Usage
 
 1. Clone this repo.
-2. Run `./deploy.sh` — copies `agents/`, `skills/`, and
-   `AGENTS.md` into `${OPENCODE_CONFIG_DIR:-~/.config/opencode/}`.
+2. Run `./deploy.sh` — copies `agents/`, `commands/`, `skills/`,
+   and `AGENTS.md` into `${OPENCODE_CONFIG_DIR:-~/.config/opencode/}`,
+   and the `lint/` fallbacks into `~/.config/ruff/` and `~/.config/R/`.
 3. Restart OpenCode (or start a fresh session) and verify with
    `/models` and a factual question answered from `AGENTS.md`.
 

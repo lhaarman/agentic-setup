@@ -14,14 +14,19 @@ Prose covers only what tools cannot judge.
 
 Run the linter on changed files as part of self-verification:
 
-- **Python:** `ruff check` on changed files (project config
-  in `pyproject.toml` / `ruff.toml` wins when present).
-- **R:** `lintr::lint()` on changed files or the package,
-  using the project's `.lintr` configuration when present.
+- **Python:** `ruff check` on changed files.
+- **R:** `lintr::lint()` on changed files or the package.
+
+Config precedence (highest first): per-project config
+(`pyproject.toml`/`ruff.toml`/`.lintr` in the repo being worked
+on) → user config (deployed fallbacks from the setup repo's
+`lint/` directory: `~/.config/ruff/ruff.toml`,
+`~/.config/R/.lintr`) → tool defaults (only if neither exists;
+say so in the report). The canonical fallbacks enforce this
+setup's rules; per-project config may tighten further.
 
 No `ruff format --check`. No build/compile requirement
-unless a plan explicitly adds one. If no linter config
-exists, use the tool defaults and say so in the report.
+unless a plan explicitly adds one.
 
 ## Agent-judged standards
 
