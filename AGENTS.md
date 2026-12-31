@@ -1,110 +1,102 @@
-# AGENTS.md — global instructions
+# AGENTS.md — agentic-setup project instructions
 
-Machine-wide rules for every session on this machine.
-Project `AGENTS.md` files add project facts; they do not
-restate these rules.
+Project-local rules and facts for the agentic-setup repository.
+Machine-wide rules live in the deployed global file
+(`~/.config/opencode/AGENTS.md`, canonical source
+`global/AGENTS.md`); this file adds project facts only.
 
-**Last verified: 2026-12-30**
+**Last verified: 2026-12-31**
 
 ## 0. How to use this file
 
-- Machine-wide rules for every session on this machine.
-  Project `AGENTS.md` files add project facts; they do not
-  restate these rules.
-- User chat instructions override this file. On conflict
-  between this file and a project file, the project file
-  wins for that project.
-- Guideline exceptions: when a user instruction conflicts
-  with current best practice, warn explicitly (guideline +
-  conflict + cost). Exceptions are allowed through
-  discussion and recorded with rationale — never silently
-  comply, never silently refuse.
+This file holds the rules and facts for this project. Sections
+2–5 are a factual snapshot: if a fact in this file conflicts
+with the repository, the repository wins — record the
+discrepancy as a loose end and keep working. The agent may edit
+sections 2–5 directly; sections 0–1 are user-owned and change
+only after user approval.
 
 ## 1. Local rules
 
-1. **Communication.** Direct, imperative, zero fluff
-   (ASD-STE100 style). Lead analytical replies with the
-   conclusion, support with `file:line` evidence, end with
-   actions. No code dumps in chat — use tools so the user
-   can accept/reject in the editor. State assumptions
-   explicitly; ask before proceeding when ambiguous.
-2. **Language.** User-facing chat follows the user's prompt
-   language. Instructions, plans, reports, and specs in
-   English; retain Dutch domain terms where they are the
-   term (e.g. *naamgeving*). Code comments/docstrings in
-   Dutch prose with English technical terms ("Cartesian
-   product", not "Cartesiaans product"), unless the project
-   declares otherwise.
-3. **Commits.** Single imperative summary line only. Dutch
-   if the codebase is Dutch, English otherwise (project
-   declaration wins; absent that, dominant language of
-   existing commits/comments, consistently repo-wide).
-   No agent commits/pushes/merges without explicit user
-   approval.
-4. **Safety defaults.** Read-only unless authorized.
-   Confirm before applying changes the user owns.
-   Destructive, publishing, credential, service/process,
-   and privilege-escalation shell actions always need
-   explicit approval. Never expose secrets in commands,
-   logs, reports, plans, or commits.
-5. **Shell.** One invocation = one command, one topic. No
-   pipes, no chaining/grouping (`&&`, `;`, `||`).
-   Sequential steps are separate calls, each result
-   inspected before proceeding. Prefer existing project
-   commands and exact paths over broad recursive
-   operations.
-6. **Environment.** Sessions run on Linux or Windows; the
-   active platform's constraints apply. Linux: standard
-   POSIX shell, `/` paths. Windows: expect PowerShell or
-   Git Bash differences — no POSIX-only assumptions
-   (no `chmod`, no `/tmp`-style paths unless the project
-   provides them), quote paths with spaces, prefer
-   project-provided scripts. Detect the platform from the
-   environment; if a command depends on the platform,
-   state which platform it targets.
-7. **Stack defaults (R/Python).** Prefer pandas (Python)
-   and tidyverse with explicit namespaces (R); `.parquet`
-   for tabular output. Python: double quotes, single
-   quotes for strings-within-strings. When the project
-   provides a venv, use its interpreter.
-8. **Quality skills.** Code/test/documentation quality
-   rules live in the deployed skills (`code-quality`,
-   `test-quality`, `documentation-quality`). Follow them;
-   do not restate them here. Linter-first: `ruff check`
-   (Python), `lintr` (R); no formatter or build/compile
-   checks unless a plan adds one.
-9. **Planning & git.** Work follows the project's approved
-   workflow and plan; tests are authored in planning.
-   Leave committing to the user unless the workflow
-   explicitly assigns local commits to an agent — never
-   push or merge without explicit direction.
+No project-specific local rules beyond the global file. All
+rules for this repository come from the deployed global
+`AGENTS.md` and the quality skills.
 
 ## 2. Further Reading
 
 | Document | Contents |
 |---|---|
-| `~/.config/opencode/skills/*/SKILL.md` | On-demand procedures (grilling, anti-sycophancy, user-questions, quality skills, …) |
+| `README.md` | Setup layout, deploy usage, policies, models |
+| `global/AGENTS.md` | Canonical global (machine-wide) instructions, deployed to `~/.config/opencode/AGENTS.md` |
+| `templates/project-AGENTS.md` | Template for target data-repo project `AGENTS.md` files |
+| `skills/writing-agents-md/SKILL.md` | How to author a project `AGENTS.md` |
+| `skills/planning-templates/SKILL.md` | Plan header and template contract; support files in `skills/planning-templates/references/` |
+| `config/policies.fragment.json` | Permission policy fragment (added in C4 — verify once C4 lands) |
 
 Content belongs in its named document, not scattered here.
 
 ## 3. Current status
 
-Global instructions for the v2 agentic setup. Dated
-2026-12-30.
+Canonical OpenCode v2.7.0 agent, command, skill, and plugin
+setup. Deployed copies in `~/.config/opencode/` are generated:
+edit the canonical repo, then run `./deploy.sh`. The repository
+also holds the canonical global `AGENTS.md` (`global/AGENTS.md`),
+a project `AGENTS.md` template, and linter fallback configs.
 
 ## 4. Environment & commands
 
+Key locations:
+
 | Location | Contents |
 |---|---|
-| `~/.config/opencode/opencode.json` | Providers/models — user-owned, not deployed by the setup |
+| `global/AGENTS.md` | Canonical machine-wide AGENTS.md, deployed to `<config>/AGENTS.md` |
+| `AGENTS.md` | Project-local instructions for this repo; **not deployed** |
+| `templates/` | `templates/project-AGENTS.md` template for target repos |
+| `config/` | `config/policies.fragment.json` permission fragment (added in C4) |
+| `scripts/` | `scripts/check_specs.py` CI spec check (added in C4); `scripts/apply_policies.py` (added in C4) |
+| `plugins/worktree-overview/` | OpenCode plugin (TypeScript, Node test runner) |
+| `lint/` | `lint/ruff.toml` and `lint/.lintr` user-level linter fallbacks |
+| `deploy.py` | Single deploy implementation; `deploy.sh` and `deploy.fish` are thin wrappers |
+| `tests/` | Stdlib `unittest` suites |
 
-Verify commands by running them; never guess a command's
-output or a config field shape (check the OpenCode V2 docs).
+Environment (verified 2026-12-31): Linux; Python 3.14.10;
+Node v26.15.1; `fish` at `/usr/bin/fish`; `uv` at `/usr/bin/uv`;
+`ruff` is NOT on PATH (run via `uv run --with ruff`); `Rscript`
+is NOT installed.
+
+Verified commands:
+
+- Deploy: `./deploy.sh` (fish twin `./deploy.fish`; both exec
+  `python3 deploy.py`; honors `OPENCODE_CONFIG_DIR`,
+  `XDG_CONFIG_HOME`, and `--config-dir`). Wrappers parse-check
+  with `bash -n deploy.sh` and `fish --no-exec deploy.fish`.
+- Deploy tests: `python3 -m unittest discover -s tests -v`
+  (stdlib `unittest`; no pytest install needed).
+- Plugin tests: from `plugins/worktree-overview/`, run
+  `node --test test/plan-parse.test.ts test/plan-scan.test.ts
+  test/manifest.test.ts`.
+- Spec lint: `python3 scripts/check_specs.py` (added in C4 —
+  verify once C4 lands).
 
 ## 5. Project gotchas (non-obvious facts)
 
-1. **Stop on Go limits.** A 429/403 from `opencode-go`
-   halts the stage — report stage/unit/cap; never switch
-   models or fall back to free models silently.
-2. **Windows path/shell differences.** See Local rules §6;
-   a Linux-valid command may be invalid on Windows sessions.
+1. **Header contract is coupled to the plugin parser.** The
+   filled sample header in
+   `skills/planning-templates/references/templates.md` is parsed
+   by `plugins/worktree-overview/src/plan-parse.ts`; change the
+   header template and the parser (and their tests) together or
+   the sidebar shows wrong plan summaries.
+2. **Gitignored local files are absent on fresh worktrees.**
+   `plan.md`, `previous_version_lessons.md`, and
+   `AGENTS.local.md` are gitignored and not in clones; their
+   absence is expected — never recreate or commit them to fill
+   the gap.
+3. **Deploy overwrites deployed copies.** Never edit
+   `~/.config/opencode/`, `~/.config/ruff/ruff.toml`, or
+   `~/.lintr` directly: edit the canonical repo then re-deploy.
+   Linter targets are backed up once per day to `.bak-YYYYMMDD`
+   when their bytes differ from source.
+4. **Never commit `plans/` files.** The plan archive lives in
+   the main checkout `plans/` directory, excluded locally via
+   git metadata; worktree plan files are untracked and stay
+   uncommitted.

@@ -1,15 +1,16 @@
 # Canonical Ruff config for the v2 setup.
-# Deployed to ~/.config/ruff/ruff.toml (user-level fallback).
-# Per-project config (pyproject.toml / ruff.toml in the repo being
-# worked on) wins when present; tool defaults apply only when
-# neither exists. Enforces the rules decided in the code-quality
+# Deployed to ~/.config/ruff/ruff.toml as a user-level fallback;
+# it applies only when the project has no ruff config
+# (pyproject.toml / ruff.toml in the repo being worked on
+# replaces it). Enforces the rules decided in the code-quality
 # skill — no formatter checks (E501 ignored, line-length is a
-# soft signal only).
+# soft signal only). "Q" makes the [lint.flake8-quotes] block
+# below run (double quotes enforced).
 
 line-length = 100
 
 [lint]
-select = ["E", "F", "W", "I", "UP", "B", "SIM", "C901"]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C901", "Q"]
 ignore = ["E501"]
 
 [lint.mccabe]
