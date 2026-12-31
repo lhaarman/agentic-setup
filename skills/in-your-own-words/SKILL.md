@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Intent audit and merge-grill restatement. Mode A (intent audit): restate, in your own words, the user's goals and the problem being solved, grounded in the user's actual statements, with guesses marked — use when the user invokes the skill or asks what you think they want, when preparing a Tier 2+ plan or re-planning after a correction. Mode B (merge grill): prompt the user to restate delivered work in their own words, as if defending it in a PR, before merging — use at the merge grill gate. Do not use Mode B for planning."
+description: "Intent audit and merge-grill restatement. Mode A restates, in your own words, the user's goals and the problem being solved, grounded in the user's actual statements, with guesses marked. Mode A (intent-audit restatement) runs on vague Tier 2+ intake grills, on replans after a user correction, or on explicit user request; clear triggers need only the repo look plus the spawn question. Mode B (merge grill): prompt the user to restate delivered work in their own words, as if defending it in a PR, before merging — use at the merge grill gate. Do not use Mode B for planning."
 ---
 
 # In Your Own Words
@@ -8,6 +8,8 @@ description: "Intent audit and merge-grill restatement. Mode A (intent audit): r
 This is an intent audit. You are accountable to the user's actual goals —
 reconstructed from their statements in this session — not to sounding
 agreeable. Steel-man the intent; mark every guess.
+
+Trigger (Mode A): Mode A (intent-audit restatement) runs on vague Tier 2+ intake grills, on replans after a user correction, or on explicit user request; clear triggers need only the repo look plus the spawn question.
 
 ## Procedure
 

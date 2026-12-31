@@ -22,15 +22,21 @@ during usage.
 - Explain **why**, contracts, constraints, side effects, and
   important edge cases; do not narrate obvious code line by
   line.
-- For public Python functions/classes and R functions,
-  document inputs, outputs, defaults, units, errors/
-  exceptions, and side effects where relevant. Follow project
-  conventions (Python docstrings; roxygen2 in R where used).
-- Docstring = purpose only: one line; a second line only for
-  a short contract (units, NaN/join behavior, errors).
-  Details live as short inline comments at the point of use.
-  Comments in Dutch prose with English technical terms,
-  unless the project declares otherwise.
+- Documentation depth follows function visibility and language:
+  - Python internal data functions: a purpose line plus an
+    optional short contract line (units/NaN/join/errors).
+  - Public/shared Python package APIs: concise parameter and
+    return documentation per the project docstring convention.
+  - R package/exported or shared functions: minimal roxygen2
+    title + `@param` (type, default/"Optional", enum values) +
+    `@returns` (type, errors/warnings, invisible return).
+    Roxygen tags must cover all parameters so package doc
+    checks pass.
+  - Standalone R analysis scripts: a brief `#` purpose/contract
+    header comment, not forced roxygen.
+- Details live as short inline comments at the point of use.
+- Comment and docstring language: Dutch prose with English
+  technical terms, unless the project declares otherwise.
 - Examples are minimal, deterministic, runnable where
   feasible, and based on synthetic data. Never include
   secrets, credentials, or real/sensitive data.

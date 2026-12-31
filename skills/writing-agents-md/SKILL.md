@@ -23,7 +23,9 @@ behavior, and (when short) why it exists.
 
 ## Fixed structure
 
-Exactly these sections, in this order:
+Project files use exactly these sections, in this order (template
+`templates/project-AGENTS.md` in this repository; keep the structure
+aligned with it):
 
 - **Header**: one short paragraph - what the file is (the
   project-local rules and facts for the agent), a note on the
@@ -80,9 +82,9 @@ settled.
    feeds; verify every command by actually running it before it
    goes into the file.
 4. **Gotchas (section 5)**: non-obvious facts from the project's
-   `.agents/LESSONS.md`, execution notes in plan documents, git
-   history (reverts, fixes), and the user. Keep only what an agent
-   reading the code would plausibly get wrong.
+   existing lessons/docs (if present), execution notes in plan
+   documents, git history (reverts, fixes), and the user. Keep only
+   what an agent reading the code would plausibly get wrong.
 5. **Local rules (section 1)**: user-supplied only - what rules
    apply to this project (testing policy, git conventions, ...)?
 
@@ -165,7 +167,12 @@ defaults, shell protocol (one command, one topic, no
 pipes/chaining), the environment section (Linux/Windows
 restrictions), stack defaults (R/Python), and references to
 the quality skills. No project facts, no work-item specifics.
-Same fixed structure (sections 0–5); `Last verified` date
+Global files use a compact subset instead of sections 0–5: header
++ `Last verified`, the precedence/how-to-use section including
+guideline exceptions, the universal local rules, and
+environment/portability gotchas only when non-empty and truly
+machine-wide. Project files keep the full section structure; no
+"Current status" filler in the global file. `Last verified` date
 mandatory. After any substantial update, re-verify: a fresh
 session loads the deployed file and answers a factual
 question about the environment correctly from it.
