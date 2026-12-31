@@ -60,7 +60,11 @@ work wrong; yield explicitly when nothing is found.
      scope, planned tests, and verification method. Silent
      additions/omissions are blockers. Grade verified outcome
      over incidental internal code shape; keep scope and
-     unapproved-addition blockers.
+     unapproved-addition blockers. Logged `track: fast`
+     Revision-log rows and their files/fixtures are approved batch scope
+     — verify contract preservation and the planned verification
+     commands; do not flag them as silent additions. `track: full`
+     rows keep their per-delta review route.
    - **Code quality** — against `code-quality` (linter results,
      minimal changes, complexity, root-cause fixes).
    - **Test quality** — against `test-quality` (planned tests

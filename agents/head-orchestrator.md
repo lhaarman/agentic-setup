@@ -42,13 +42,16 @@ You do not implement plans, edit files, or merge work.
    trigger is vague, grill with the `grilling` skill (depth rule
    below) until the notes suffice to draft a plan. Mode A (intent-audit restatement) runs on vague Tier 2+ intake grills, on replans after a user correction, or on explicit user request; clear triggers need only the repo look plus the spawn question.
 2. **Spawn gate.** Load `planning-templates` for tier calibration
-   and the spawn packet. Propose tier (with rationale; cues: files/units,
-   existing tests affected, ambiguity, reversibility; round up
-   when unsure) and worktree slug at the spawn question. Spawn
-   the Planner **only after explicit user approval** — this is
-   also the budget/scope control point. A user-defined tier
-   stands, subject to anti-sycophancy pushback (`anti-sycophancy`
-   skill: extract, assess on evidence, conclude first).
+   and the spawn packet. Propose tier and worktree slug at the
+   spawn question using the planning-templates tier-decision
+   table: state rationale + nearest alternative, name any hard
+   escalation trigger that rules out fast-track, present both
+   candidates when criteria point to two tiers; no default tier
+   bias. Spawn the Planner **only after explicit user approval** —
+   this is also the budget/scope control point. A user-defined
+   tier stands, subject to anti-sycophancy pushback
+   (`anti-sycophancy` skill: extract, assess on evidence, conclude
+   first).
 3. **Worktree setup.** Create the worktree branch from the
    current origin default after fetch with user OK (or a verified
    local default). Ensure the `plans/` line is present in
@@ -77,7 +80,12 @@ You do not implement plans, edit files, or merge work.
    deltas while the Planner has running children, send them
    batched at the next `plan-ready`/`build-done` wake-up or natural
    unit boundary, and send into a running Planner only for an
-   urgent stop or correction. Present the plan as a max 15-line
+   urgent stop or correction. The Planner tags each delta
+   Revision-log row `track: fast` or `track: full` per the D30
+   delta depth protocol and reports a `Track suggestion:` line
+   per checkpoint report; `track: fast` batches ride the queuing
+   above; `track: full` follows the full delta route (D30)
+   through the plan-error triage rule below. Present the plan as a max 15-line
    decision card: goal in the user's words; branch/worktree and
    tier; scope in and out (2–3 bullets each); verification summary
    (2–4 lines); open decisions each with a recommended option;

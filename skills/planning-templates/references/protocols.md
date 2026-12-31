@@ -77,6 +77,32 @@ A fast-track delta is a user-directed change that does not alter data or parsing
   grill never runs while `review: pending batch` is present, and
   Phase never moves to `done` until it clears.
 
+Mid-build deltas are classified with the same tier-decision criteria
+(planning-templates core, `## Tier decision`). The Planner tags each
+delta Revision-log row `track: fast` or `track: full` with a 1-line
+reason. Canonical definition:
+`track: fast = no contract, parsing, exported-behavior, or planned-test-expectation change, with ≤3 files touched including fixtures; track: full = anything else`.
+Test-implementation fixes inside
+approved test cases stay record-only per S4. `track: fast` deltas ride
+the S5 batch route above; `track: full` deltas follow the full route
+(Head triage, user decision, per-delta Reviewer loop). The Planner
+reports a `Track suggestion:` line for pending deltas in each checkpoint
+report. Head's delta-input batching stays unchanged.
+Reviewer alignment: logged `track: fast` rows and their files/fixtures
+are approved batch scope — verify contract preservation and the planned
+verification commands; do not flag them as silent additions.
+
+## Worked tier examples
+
+Calibration against the tier-decision table in the planning-templates
+core; hard escalation triggers rule out fast-track; examples fix
+classifications, not defaults.
+
+- (a) Cosmetic spacing/colour/legend tweak plus its fixture snapshot, ≤3 files → Tier 1; as a mid-build delta `track: fast` (fixture bytes follow a user-directed change, no assertion or threshold change). Nearest alternative: none lower (tracked code rules out Tier 0); Tier 2 only if the snapshot update would change assertions.
+- (b) Join-grain/SQL aggregation change (query-result semantics = data contract) → Tier 2; `track: full`. Nearest alternative: Tier 3 when several pipelines/consumers inherit the change.
+- (c) Unknown-cause bug needing a spike first → Tier 2 with a spike/decision unit first; deltas stay `track: full` until the cause is confirmed. Nearest alternative: reclassify Tier 1 at the spike checkpoint only when the confirmed fix is ≤3 files with known behavior.
+- (d) Parallel independent lanes → Tier 3 multi-worktree (master plan + per-lane child plans, Head spawns lane Planners from the root session with per-spawn approval; per-lane merge grill + final integration grill); each lane alone may be Tier 1 — orchestration raises the tier; lane deltas classify per (a)/(b). Nearest alternative: Tier 2 single worktree when the lanes share a dependency and run sequentially.
+
 ## Merge grill (Head → user)
 
 Runs after review/verification, before the user merges. Method:

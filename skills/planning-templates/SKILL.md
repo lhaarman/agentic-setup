@@ -39,6 +39,39 @@ Tier 3 multi-worktree: Head spawns parallel worktree Planners
 directly from the root session. A coordinator plan may track lanes;
 never a master Planner spawning child worktree Planners.
 
+## Tier decision
+
+Criteria → tier indicators:
+
+| Criterion | Tier indicators |
+|---|---|
+| Files touched | ≤3 incl. fixtures → 1; 4+ in one worktree → 2; several parallel lanes → 3 |
+| Contract/API/data/schema risk | none → 1; a contract or query-result semantics touched → 2; shared or breaking → 2–3 |
+| Test-expectation change vs fixture updates | fixture bytes only → 1; assertions or thresholds change → 2+ |
+| Reversibility | trivially revertible → 1; hard to undo or user-visible → 2+ |
+| Ambiguity/unknown root cause | cause understood → 1; root cause unknown → 2 (spike/decision unit first) |
+| Parallelizability | single lane → 1–2; independent parallel lanes → 3 multi-worktree |
+
+Hard escalation triggers — any one means not fast-track; propose Tier 2+
+and name the trigger: contracts change (data, parsing, schema); exported
+API or public interface; auth/permissions/secrets/dependencies; DB
+writes or destructive operations; changed test expectations or thresholds
+(assertion-level, NOT fixture-byte updates); more than 3 files; unknown
+root cause.
+
+Fast-track-eligible cues (all present): ≤3 files including matching
+fixtures; user-directed polish (spacing, colour, labels, legend); known
+behavior (cause and effect understood); narrow verification command (one
+planned check with a known expected result).
+
+Presentation rule: neutral — propose tier + rationale + nearest
+alternative (why not the adjacent tier); no default tier bias and no
+round-up; when criteria point to two tiers, present both and let the user
+decide; a user-defined tier stands (anti-sycophancy pushback allowed).
+Mid-build deltas reuse the same criteria (D30 delta depth protocol in
+`references/protocols.md`). Calibration: `Worked tier examples` in
+`references/protocols.md`.
+
 ## Header contract (strict)
 
 The plan header is exactly six single-line `- ` bullets covering

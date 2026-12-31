@@ -84,7 +84,9 @@ Notes:
 - **Change units:** status uses `☐` / `☑`; change-unit IDs `U<n>` appear
   only in the Change units table.
 - **Revision log:** every user comment, plan-error triage, assumption
-  change, and approved delta gets a row.
+  change, and approved delta gets a row. Delta rows are tagged
+  `track: fast` or `track: full` with a 1-line reason (definition and
+  batching in protocols.md, D30 delta depth).
 - **Merge grill log:** records date, outcome, gaps found, corrections.
 
 ## Canonical filled sample header
