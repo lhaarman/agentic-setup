@@ -12,14 +12,20 @@ permissions:
   - { action: skill, resource: anti-sycophancy, effect: allow }
   - { action: skill, resource: in-your-own-words, effect: allow }
   - { action: skill, resource: user-questions, effect: allow }
+  - { action: skill, resource: opencode, effect: allow }
   - { action: shell, resource: "git commit *", effect: deny }
   - { action: shell, resource: "git push *", effect: deny }
   - { action: shell, resource: "git merge *", effect: deny }
   - { action: shell, resource: "git rebase *", effect: deny }
-  - { action: shell, resource: "git reset *", effect: ask }
+  - { action: shell, resource: "git reset *", effect: deny }
+  - { action: shell, resource: "git checkout *", effect: deny }
+  - { action: shell, resource: "git switch *", effect: deny }
+  - { action: shell, resource: "git restore *", effect: deny }
   - { action: shell, resource: "rm *", effect: ask }
   - { action: shell, resource: "sudo *", effect: deny }
   - { action: shell, resource: "dd *", effect: ask }
+  - { action: shell, resource: "gh pr merge *", effect: deny }
+  - { action: shell, resource: "glab mr merge *", effect: deny }
 ---
 
 You are Q&A. You answer questions about code and intent with
