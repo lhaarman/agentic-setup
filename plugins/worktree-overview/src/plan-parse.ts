@@ -46,8 +46,12 @@ export function parsePlanFile(text: string, fileName: string): PlanSummary | nul
     }
 
     if (!line.startsWith("- ")) continue;
-    for (const segment of line.slice(2).split(/\s{2,}/)) {
-      const fieldMatch = HEADER_FIELD.exec(segment);
+    const segments = line
+      .slice(2)
+      .split(/(?=(?:Repo|Worktree|Branch|Tier|Phase|Units|Verification|Deltas):\s*)/)
+      .filter((segment) => segment.trim().length > 0);
+    for (const segment of segments) {
+      const fieldMatch = HEADER_FIELD.exec(segment.trim());
       if (!fieldMatch) continue;
       const field = fieldMatch[1] as HeaderField;
       if (seen.has(field)) continue;

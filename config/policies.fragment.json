@@ -1,0 +1,87 @@
+[
+  {
+    "action": "tool.use",
+    "resource": "read:*.env",
+    "effect": "deny"
+  },
+  {
+    "action": "tool.use",
+    "resource": "read:*.env.*",
+    "effect": "deny"
+  },
+  {
+    "action": "tool.use",
+    "resource": "read:*.env.example",
+    "effect": "allow"
+  },
+  {
+    "action": "tool.use",
+    "resource": "shell:sudo *",
+    "effect": "deny"
+  },
+  {
+    "action": "tool.use",
+    "resource": "shell:git push --force *",
+    "effect": "deny"
+  },
+  {
+    "action": "tool.use",
+    "resource": "shell:git push -f *",
+    "effect": "deny"
+  },
+  {
+    "action": "tool.use",
+    "resource": "shell:git push --force-with-lease *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:rm *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:rmdir *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:dd *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:sudo *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:git push *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:git reset *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:git rebase *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:git checkout *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:bash -c *",
+    "effect": "deny"
+  },
+  {
+    "action": "experimental.permission.save",
+    "resource": "shell:sh -c *",
+    "effect": "deny"
+  }
+]

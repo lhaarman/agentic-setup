@@ -85,3 +85,83 @@ test("ignores a malformed Deltas line", () => {
 test("returns null when neither header nor filename yields a worktree slug", () => {
   assert.equal(parsePlanFile("", "unrelated.md"), null);
 });
+
+test("parses a field that follows Phase on the same line", () => {
+  const text = [
+    "- Repo: /home/me/repo   Worktree: delta   Branch: feature/delta",
+    "- Tier: 2 — two fields   Phase: building   Verification: pending",
+  ].join("\n");
+  const summary = parsePlanFile(text, "inline.md");
+  assert.ok(summary);
+  assert.equal(summary.tier, 2);
+  assert.equal(summary.phase, "building");
+  assert.equal(summary.verification, "pending");
+});
+
+test("handles one-space and five-space separators between header fields", () => {
+  const oneSpace = parsePlanFile(
+    "- Repo: /home/me/repo Worktree: one Branch: feature/one",
+    "inline.md",
+  );
+  assert.ok(oneSpace);
+  assert.equal(oneSpace.worktree, "one");
+  assert.equal(oneSpace.branch, "feature/one");
+
+  const fiveSpaces = parsePlanFile(
+    [
+      "- Repo: /home/me/repo   Worktree: five   Branch: feature/five",
+      "- Units: 0/2 done     Verification: pending",
+    ].join("\n"),
+    "inline.md",
+  );
+  assert.ok(fiveSpaces);
+  assert.equal(fiveSpaces.unitsDone, 0);
+  assert.equal(fiveSpaces.unitsTotal, 2);
+  assert.equal(fiveSpaces.verification, "pending");
+});
+
+test("keeps a double space inside a Tier rationale when no known key follows", () => {
+  const text = [
+    "- Repo: /home/me/repo   Worktree: delta   Branch: feature/delta",
+    "- Tier: 2 — rationale  with  double spaces   Phase: planning",
+  ].join("\n");
+  const summary = parsePlanFile(text, "inline.md");
+  assert.ok(summary);
+  assert.equal(summary.tier, 2);
+  assert.equal(summary.phase, "planning");
+
+  const rawTier = parsePlanFile(
+    [
+      "- Repo: /home/me/repo   Worktree: delta   Branch: feature/delta",
+      "- Tier: custom  tier   Phase: planning",
+    ].join("\n"),
+    "inline.md",
+  );
+  assert.ok(rawTier);
+  assert.equal(rawTier.tier, "custom  tier");
+});
+
+test("does not split on a colon-terminated token that is not a header key", () => {
+  const text = [
+    "- Repo: /home/me/repo   Worktree: echo   Branch: feature/echo",
+    "- Tier: 2 — scope: minimal   Phase: planning",
+  ].join("\n");
+  const summary = parsePlanFile(text, "inline.md");
+  assert.ok(summary);
+  assert.equal(summary.worktree, "echo");
+  assert.equal(summary.branch, "feature/echo");
+  assert.equal(summary.tier, 2);
+  assert.equal(summary.phase, "planning");
+});
+
+test("parses the canonical template header fixture", () => {
+  const summary = parsePlanFile(readFixture("template-header.md"), "template-header.md");
+  assert.ok(summary);
+  assert.equal(summary.worktree, "sample");
+  assert.equal(summary.phase, "planning");
+  assert.equal(summary.unitsDone, 0);
+  assert.equal(summary.unitsTotal, 4);
+  assert.equal(summary.deltas, 0);
+  assert.equal(summary.verification, "pending");
+  assert.equal(summary.grillOutcome, "pending");
+});

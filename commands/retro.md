@@ -13,6 +13,24 @@ wins and the deployed copy is stale. List the directories
 explicitly before reading; read only the files named by a friction
 point.
 
+0. Gather evidence read-only from the OpenCode DB. Locate it with
+   `opencode service get env OPENCODE_DB`, falling back to
+   `${XDG_DATA_HOME:-$HOME/.local/share}/opencode/opencode.db`.
+   Query sqlite read-only (`file:...?mode=ro`, `uri=True`, Python
+   one-liners) and never modify the DB. Extract friction signals
+   from BOTH storages:
+   - v2.7.0 sessions: tool parts in `session_part` (`type='tool'` →
+     `data` JSON `state.status`, `state.input`, `state.content`/error
+     text, ordered by `time_created`/`ordinal`, joined with
+     `session_message` for boundaries).
+   - pre-2.7 sessions: tool parts in `session_message.data.content`.
+   Look for: `permission.rejected`/`Permission denied`/`Blocked`
+   tool results, `relative_escape`/`PathError` errors, failed tool
+   commands retried with the same command string ≥2 times,
+   `MAX_STEPS`/max-steps text messages, and plan-error report loops.
+   Cite only verbatim evidence from actual rows (never reconstruct);
+   if you cannot quote a row, say so and do not list the point.
+
 1. List friction points observed in this session:
    - Places where an agent behaved worse than its spec intends:
      user had to interrupt or correct, user expressed frustration,
@@ -82,8 +100,15 @@ point.
    rule absent and no dependents (grep across AGENTS.md, agents/,
    commands/, skills/).
 
-6. Do not write. Present verdict and manifest. Approved changes
-   follow the normal workflow: Head → Planner → Coder.
+6. Do not write until the user approves. Present verdict and
+   manifest. Codebase facts follow the normal routing (comment/doc,
+   or a test only if the user approved one). An approved spec-edit
+   manifest (manifest verdict with explicit user approval of those
+   exact units) applies via Tier 1 fast-track on a dedicated branch:
+   the manifest is already user-approved, so there is no re-plan and
+   no re-ask for the identical manifest. A single Tier 1 light merge
+   grill runs before the user merges. Keep the
+   do-not-write-until-approved rule.
 
 Bias: no edit over edit. When uncertain whether a rule is missing
 or was ignored, say so and default to no change. One session is
