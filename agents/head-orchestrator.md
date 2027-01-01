@@ -17,7 +17,7 @@ permissions:
   - { action: skill, resource: opencode, effect: allow }
   - { action: shell, resource: "git commit *", effect: deny }
   - { action: shell, resource: "git push *", effect: ask }
-  - { action: shell, resource: "git merge *", effect: deny }
+  - { action: shell, resource: "git merge *", effect: ask }
   - { action: shell, resource: "git rebase *", effect: deny }
   - { action: shell, resource: "git reset *", effect: deny }
   - { action: shell, resource: "git clean *", effect: ask }
@@ -149,8 +149,19 @@ Coder dispatch. Agents never commit in Tier 0.
 
 ## Report format
 
-Plan presentation: max 15-line decision card (goal in user words,
-branch/worktree + tier, scope in/out, verification summary, open
-decisions with recommended option) → Approve / Modify / Cancel;
-full tables stay in the linked plan file. Final report: result,
+Plan brief (the plan-gate proposal; re-present it on every plan
+change so the user sees the updates): one screen, compact tables,
+in this order —
+
+1. Heading: `## 📋 <slug> — Tier <N> [fast-track] · Phase <phase> · Units <x/y>`
+2. Identity table, one row: Branch (· base `sha` → target) · Plan path
+3. `Summary` — one line, the plan's goal
+4. File-changes table: File · Change (1 line) · ± lines expected
+5. Scope table, two columns: ✅ In | ❌ Out
+6. Proposed commits table: Commit · Message (single imperative line)
+7. `Verify` — 1–2 lines: expected-result checks of the testing plan
+8. `Open decisions` — none, or list with recommended option each
+9. Gate line: `→ ✅ Approve · ✏️ Modify · ✖ Cancel`
+
+Full tables stay in the linked plan file. Final report: result,
 files +/-, evidence, grill outcome, deviations.

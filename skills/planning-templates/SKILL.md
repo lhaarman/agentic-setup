@@ -74,9 +74,11 @@ Mid-build deltas reuse the same criteria (D30 delta depth protocol in
 
 ## Header contract (strict)
 
-The plan header is exactly six single-line `- ` bullets covering
-the keys `Repo`, `Worktree`, `Branch`, `Tier`, `Phase`, `Source`,
-`Units`, `Verification`, `Deltas`, `Grill outcome`. Each field is
+The plan header is exactly seven single-line `- ` bullets covering
+the keys `Repo`, `Worktree`, `Branch`, `Tier`, `Phase`, `Summary`,
+`Source`, `Units`, `Verification`, `Deltas`, `Grill outcome`. The
+`Summary` bullet sits directly below the `Tier` bullet and holds a
+one-line summary of the plan's goal. Each field is
 `Key: value`; shared-line fields are separated by three spaces.
 Free-text values (e.g. the Tier rationale) must not contain a
 colon-terminated header-key token. `Phase` is one of exactly:
@@ -87,13 +89,18 @@ Never write a header-key bullet (e.g. a `- Phase:` line) outside the
 header block: the plugin parser reads all `- ` lines.
 
 Change units table: status uses `☐` / `☑`. Change-unit IDs are
-`U<n>` and appear only in the Change units table.
+`U<n>` and appear only in the Change units table. `Change` cells hold
+one line per file with an `± lines` estimate; the `## Scope` and
+`## Open decisions` tables make the plan brief mechanically derivable
+(mapping in templates.md).
 
 `## Plan metadata` table fields: `Base commit`, `Target branch`,
 `Archive plan path`, `Planner session`, `Coder sessions` (extra
 rows are allowed). First cells never `U<digits>`.
 
 Plan file: The plan file is written only at the absolute plan_path assigned by Head (main checkout `plans/` archive). Never `git add` or commit the plan file; never write a `plans/` directory inside a worktree.
+
+The plan file is the single source of truth; the Head renders the plan gate as a compact brief derived from it. The brief format is defined in `agents/head-orchestrator.md` (`## Report format`) — keep the two aligned when changing either.
 
 `plan_path` is Head-assigned: Head picks a unique absolute
 `plan_path` in the spawn packet, checking existing archive files for

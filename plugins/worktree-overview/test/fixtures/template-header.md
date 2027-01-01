@@ -1,5 +1,6 @@
 - Repo: /home/me/repo   Worktree: sample   Branch: feature/sample
 - Tier: 2 — multi-file setup change in one worktree   Phase: planning
+- Summary: one-line goal summary of the sample plan
 - Source: prompt -> orchestrator -> planner
 - Units: 0/4 done   Verification: pending
 - Deltas: 0

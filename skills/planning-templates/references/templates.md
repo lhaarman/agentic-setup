@@ -11,6 +11,7 @@ grill, `/goal`, assumptions, and shell protocols.
 
 - Repo: <repo>   Worktree: <slug>   Branch: <branch>
 - Tier: <1|2|3> — <rationale>   Phase: planning|building|reviewing|verifying|done
+- Summary: <one-line summary of the plan's goal>
 - Source: <prompt -> orchestrator -> planner>
 - Units: 0/N done   Verification: <pending|passed|failed>
 - Deltas: <N>
@@ -19,6 +20,11 @@ grill, `/goal`, assumptions, and shell protocols.
 ## Goal (in your own words)
 <What the user asked for, in the user's terms — restated by the
 user, not paraphrased by the Planner.>
+
+## Scope
+| ✅ In | ❌ Out |
+|---|---|
+| … | … |
 
 ## Assumptions
 | # | Assumption | Status | If wrong |
@@ -35,14 +41,19 @@ user, not paraphrased by the Planner.>
 | Coder sessions | <unit -> sessionID, …> |
 
 ## Change units
-| Unit | Status | Files | Change | Planned commit | Test/verify |
-|---|---|---|---|---|---|
-| U1 | ☐ | `path` | … | C1 | T1 |
+| Unit | Status | Files | Change (1 line per file) | ± lines | Planned commit | Test/verify |
+|---|---|---|---|---|---|---|
+| U1 | ☐ | `path` | … | +a/−b | C1 | T1 |
 
 ## Planned commits
-| Commit | Units | Files | Message intent (single imperative line) |
-|---|---|---|---|
-| C1 | U1 | `path` | … |
+| Commit | Units | Files |
+|---|---|---|
+| C1 | U1 | `path` |
+
+## Proposed commit messages
+| Commit | Message (single imperative line) |
+|---|---|
+| C1 | … |
 
 ## Testing plan (tests are part of planning)
 | Test | Unit | Type | Expected behavior | Command / evidence |
@@ -51,6 +62,11 @@ user, not paraphrased by the Planner.>
 
 ## Verification evidence
 <Commands run, results, per unit. Record outcomes, not dumps.>
+
+## Open decisions
+| Decision | Recommended | Resolution |
+|---|---|---|
+| … | … | open | 
 
 ## Revision log
 | Date | From | Comment / delta | Plan change |
@@ -63,8 +79,16 @@ user, not paraphrased by the Planner.>
 
 Notes:
 
-- **Header:** exactly the six single-line `- ` bullets above; shared-line
-  fields separated by three spaces; `Phase` uses exactly the S2 values
+- **Brief derivation:** the Head's plan brief (agents/head-orchestrator.md)
+  is a mechanical projection: heading ← header (Tier/Phase/Units);
+  identity ← header + Plan metadata; Summary ← header Summary bullet;
+  file-changes ← Change units (Files, Change, ± lines); In/Out ← Scope;
+  commits ← Proposed commit messages; Verify ← Testing plan condensed;
+  open decisions ← Open decisions. Keep those sections brief-shaped
+  (one line per cell).
+- **Header:** exactly the seven single-line `- ` bullets above; shared-line
+  fields separated by three spaces; the `Summary` bullet sits directly
+  below the `Tier` bullet and holds a one-line goal summary; `Phase` uses exactly the S2 values
   `planning | building | reviewing | verifying | done`. Free-text header
   values must not contain any colon-terminated header-key token inside a
   value (the parser splits on a header-key lookahead). Never write a
@@ -72,8 +96,10 @@ Notes:
   the parser reads all `- ` lines.
 - **Source:** provenance arrow chain (e.g. `prompt -> orchestrator ->
   planner`, `prompt -> issue -> orchestrator -> planner`).
-- **Planned commits are always listed** (every tier); the message intent
-  is drafted at commit time per the single-imperative-line protocol.
+- **Planned commits are always listed** (every tier); the unit/file
+  mapping lives in the Planned commits table, the proposed messages in
+  their own section, drafted at commit time per the
+  single-imperative-line protocol.
 - **Deltas** counts commit-producing post-approval revisions; Units
   remain approved scope.
 - **Plan metadata:** first cells never `U<digits>`. Extra rows are
@@ -94,6 +120,7 @@ Notes:
 ```markdown
 - Repo: /home/me/repo   Worktree: sample   Branch: feature/sample
 - Tier: 2 — multi-file setup change in one worktree   Phase: planning
+- Summary: one-line goal summary of the sample plan
 - Source: prompt -> orchestrator -> planner
 - Units: 0/4 done   Verification: pending
 - Deltas: 0
