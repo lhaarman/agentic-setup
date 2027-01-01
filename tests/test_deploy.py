@@ -267,5 +267,53 @@ class WrapperParityTest(DeployTestCase):
         self.assertEqual(bash_tree, fish_tree)
 
 
+class OpencodeConfigMergeTest(DeployTestCase):
+    def read_config(self, name="opencode.json"):
+        return json.loads((self.config / name).read_text(encoding="utf-8"))
+
+    def test_fresh_deploy_creates_config_with_model_and_plugin_entries(self):
+        self.assertEqual(self.run_deploy().returncode, 0)
+        config = self.read_config()
+        self.assertEqual(config["model"], "opencode-go/glm-5.3-flash")
+        for name in EXPECTED_PLUGINS:
+            self.assertIn(f"./plugins/{name}", config["plugins"])
+
+    def test_existing_config_keys_preserved_and_backup_made(self):
+        existing = {
+            "$schema": "https://opencode.ai/config.json",
+            "model": "SSPCloud LLM/qwen3-8-27b",
+            "provider": {"SSPCloud LLM": {"models": {"qwen3-8-27b": {}}}},
+        }
+        target = self.config / "opencode.jsonc"
+        target.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
+
+        self.assertEqual(self.run_deploy().returncode, 0)
+
+        config = self.read_config("opencode.jsonc")
+        self.assertEqual(config["model"], "opencode-go/glm-5.3-flash")
+        self.assertEqual(config["provider"], existing["provider"])
+        backups = sorted(self.config.glob("opencode.jsonc.bak-*"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(json.loads(backups[0].read_text(encoding="utf-8")), existing)
+
+    def test_stale_plugin_entry_removed_foreign_entry_kept(self):
+        self.assertEqual(self.run_deploy().returncode, 0)
+        config_path = self.config / "opencode.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["plugins"] += ["./plugins/gone-plugin", "someone-else-plugin"]
+        config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+        manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+        manifest["plugins"].append("gone-plugin")
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        self.assertEqual(self.run_deploy().returncode, 0)
+
+        config = self.read_config()
+        self.assertNotIn("./plugins/gone-plugin", config["plugins"])
+        self.assertIn("someone-else-plugin", config["plugins"])
+        for name in EXPECTED_PLUGINS:
+            self.assertIn(f"./plugins/{name}", config["plugins"])
+
+
 if __name__ == "__main__":
     unittest.main()

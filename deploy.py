@@ -14,6 +14,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent
 MANIFEST_NAME = ".agentic-setup-manifest.json"
 MANIFEST_KEYS = ("agents", "commands", "skills", "plugins")
+DEFAULT_MODEL = "opencode-go/glm-5.3-flash"
+CONFIG_FILENAMES = ("opencode.jsonc", "opencode.json")
 
 
 def home_dir() -> Path:
@@ -71,6 +73,87 @@ def deploy_plugins(source_dir: Path, target_dir: Path) -> list[str]:
             shutil.rmtree(target_plugin)
         shutil.copytree(source_dir / name, target_plugin)
     return names
+
+
+def plugin_config_entry(name: str) -> str:
+    """Config-entry voor een gedeployde plugin, relatief aan de config-dir."""
+    return f"./plugins/{name}"
+
+
+def resolve_config_file(config_dir: Path) -> Path:
+    """Bestaande opencode.jsonc/opencode.json in de config-dir, anders nieuw opencode.json."""
+    for filename in CONFIG_FILENAMES:
+        candidate = config_dir / filename
+        if candidate.exists():
+            return candidate
+    return config_dir / "opencode.json"
+
+
+def merge_opencode_config(
+    config_dir: Path,
+    plugin_names: list[str],
+    previous_plugins: list[str],
+) -> tuple[Path, bool]:
+    """Zet het default-model en registreer plugins in opencode.json(c).
+
+    Providers, credentials en overige keys blijven onaangeroerd. Registraties
+    van eerder gedeployde maar inmiddels verwijderde plugins worden gedropt;
+    overige plugin-entries blijven staan. Bij een wijziging wordt eerst een
+    .bak-YYYYMMDD-HHMMSS-kopie gemaakt. Ongeldige JSON (bv. JSONC-commentaar)
+    wordt overgeslagen met een waarschuwing. Retourneert (pad, gewijzigd).
+    """
+    target = resolve_config_file(config_dir)
+    if target.exists():
+        try:
+            data = json.loads(target.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as error:
+            print(
+                f"Warning: kan {target} niet als JSON lezen, config-merge overgeslagen: {error}",
+                file=sys.stderr,
+            )
+            return target, False
+        if not isinstance(data, dict):
+            print(
+                f"Warning: {target} bevat geen JSON-object, config-merge overgeslagen",
+                file=sys.stderr,
+            )
+            return target, False
+    else:
+        data = {"$schema": "https://opencode.ai/config.json"}
+
+    changed = False
+    if data.get("model") != DEFAULT_MODEL:
+        data["model"] = DEFAULT_MODEL
+        changed = True
+
+    existing = data.get("plugins", [])
+    if isinstance(existing, list):
+        stale = {
+            plugin_config_entry(name)
+            for name in previous_plugins
+            if name not in plugin_names
+        }
+        merged = [entry for entry in existing if entry not in stale]
+        for name in plugin_names:
+            entry = plugin_config_entry(name)
+            if entry not in merged:
+                merged.append(entry)
+        if merged != existing:
+            data["plugins"] = merged
+            changed = True
+    else:
+        print(
+            f"Warning: 'plugins' in {target} is geen array, plugin-registratie overgeslagen",
+            file=sys.stderr,
+        )
+
+    if not changed:
+        return target, False
+    if target.exists():
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+        shutil.copy2(target, target.with_name(f"{target.name}.bak-{stamp}"))
+    target.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return target, True
 
 
 def read_manifest(path: Path) -> dict[str, list[str]]:
@@ -159,6 +242,8 @@ def print_report(
     config_dir: Path,
     current: dict[str, list[str]],
     lint_files: list[tuple[Path, Path]],
+    config_file: Path,
+    config_changed: bool,
 ) -> None:
     """Print de echte aantallen van wat er gedeployd is."""
     print(f"Deployed to {config_dir}")
@@ -167,6 +252,7 @@ def print_report(
     print(f"  AGENTS.md -> {config_dir / 'AGENTS.md'}")
     lint_paths = ", ".join(str(target) for _, target in lint_files)
     print(f"  lint configs ({len(lint_files)}) -> {lint_paths}")
+    print(f"  opencode config: {config_file} ({'updated' if config_changed else 'unchanged'})")
     print(f"Plans archive: {config_dir / 'plans'}/")
 
 
@@ -187,6 +273,10 @@ def deploy(config_dir: Path, repo_root: Path = REPO_ROOT) -> dict[str, list[str]
 
     shutil.copy2(repo_root / "global" / "AGENTS.md", config_dir / "AGENTS.md")
 
+    config_file, config_changed = merge_opencode_config(
+        config_dir, current["plugins"], previous["plugins"]
+    )
+
     lint_files = lint_targets(repo_root)
     for source_file, target_file in lint_files:
         deploy_linter(source_file, target_file)
@@ -194,7 +284,7 @@ def deploy(config_dir: Path, repo_root: Path = REPO_ROOT) -> dict[str, list[str]
     manifest_path.write_text(
         json.dumps(current, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print_report(config_dir, current, lint_files)
+    print_report(config_dir, current, lint_files, config_file, config_changed)
     return current
 
 

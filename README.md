@@ -57,7 +57,11 @@ every Planner spawn and every plan; the user merges and cleans up.
    dir, and the `lint/` fallbacks to `~/.config/ruff/ruff.toml` and
    `~/.lintr`. Deploy is idempotent, backs up a differing linter config
    once per day, and cleans only previously manifest-managed files that
-   no longer exist in the source.
+   no longer exist in the source. Deploy also merges the default model
+   (`opencode-go/glm-5.3-flash`) and a `./plugins/<name>` registration per deployed
+   plugin into `opencode.json(c)` (timestamped backup before writing; providers,
+   credentials, and other keys are preserved; registrations of plugins that are
+   no longer deployed are dropped).
 3. Apply the policy fragment: run `python3 scripts/apply_policies.py
    --dry-run` first, then `python3 scripts/apply_policies.py`. The
    script merges into the config dir's `opencode.json`, makes a
