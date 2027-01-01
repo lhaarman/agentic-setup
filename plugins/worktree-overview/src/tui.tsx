@@ -220,23 +220,26 @@ export default Plugin.define({
     context.ui.slot({
       append: "sidebar.content",
       render: () => (
-        <Show when={scan().plans.length > 0}>
-          <box flexDirection="column">
-            <text fg={context.theme.text.muted}>Worktrees</text>
+        <box flexDirection="column">
+          <text fg={context.theme.text.muted}>Worktrees</text>
+          <Show
+            when={scan().plans.length > 0}
+            fallback={<text fg={context.theme.text.muted}>- No plan files yet (plans/plan_*.md)</text>}
+          >
             <For each={scan().plans}>
               {(plan, index) => (
                 <box flexDirection="row"><text fg={plan.summary.worktree === undefined ? context.theme.text.base : scanColours()[index()]}>{`- ${plan.summary.worktree ?? "—"}`}</text><text fg={context.theme.text.base}>{` - ${formatPhase(plan.summary.phase)} - ${formatUnits(plan.summary)}${formatDeltaSuffix(plan.summary)}`}</text></box>
               )}
             </For>
-            <box flexDirection="column" marginTop={LEGEND_SPACING_LINES}>
-              <For each={PHASE_LEGEND}>
-                {(entry) => (
-                  <box flexDirection="row"><text fg={context.theme.text.base}>{entry.label}</text><text fg={context.theme.text.muted}>{entry.meaning}</text></box>
-                )}
-              </For>
-            </box>
+          </Show>
+          <box flexDirection="column" marginTop={LEGEND_SPACING_LINES}>
+            <For each={PHASE_LEGEND}>
+              {(entry) => (
+                <box flexDirection="row"><text fg={context.theme.text.base}>{entry.label}</text><text fg={context.theme.text.muted}>{entry.meaning}</text></box>
+              )}
+            </For>
           </box>
-        </Show>
+        </box>
       ),
     });
 
